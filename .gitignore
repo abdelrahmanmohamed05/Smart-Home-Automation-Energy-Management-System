@@ -1,0 +1,25 @@
+# --- Build output ---
+target/
+build/
+out/
+
+# --- Compiled artifacts ---
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+# --- IDE / Editor ---
+.idea/
+*.iml
+.vscode/
+.cursor/
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+
+# --- Local database / storage ---
+*.sqlite
+*.db
