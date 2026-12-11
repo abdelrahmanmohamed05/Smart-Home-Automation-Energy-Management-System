@@ -68,11 +68,12 @@ public class MainAppShell extends Application {
         // Left navigation menu
         Button dashboardBtn = new Button("Dashboard");
         Button devicesBtn = new Button("Devices");
+        Button accessDemoBtn = new Button("Access Proxy Demo");
         Button roomsBtn = new Button("Rooms & Scenes");
         Button rulesBtn = new Button("Rules");
         Button energyBtn = new Button("Energy Report");
 
-        VBox menu = new VBox(10, dashboardBtn, devicesBtn, roomsBtn, rulesBtn, energyBtn);
+        VBox menu = new VBox(10, dashboardBtn, devicesBtn, accessDemoBtn, roomsBtn, rulesBtn, energyBtn);
         menu.setPadding(new Insets(10));
         root.setLeft(menu);
 
@@ -80,13 +81,16 @@ public class MainAppShell extends Application {
         Label centerLabel = new Label("Welcome to " + SessionManager.getInstance().getCurrentHousehold().getName());
         root.setCenter(centerLabel);
 
+        DevicesView devicesView = new DevicesView();
+
         dashboardBtn.setOnAction(e -> root.setCenter(new Label("Dashboard View (Coming soon)")));
-        devicesBtn.setOnAction(e -> root.setCenter(createDevicesDemoPane()));
+        devicesBtn.setOnAction(e -> root.setCenter(devicesView.getView()));
+        accessDemoBtn.setOnAction(e -> root.setCenter(createDevicesDemoPane()));
         roomsBtn.setOnAction(e -> root.setCenter(new Label("Rooms & Scenes View (Coming soon)")));
         rulesBtn.setOnAction(e -> root.setCenter(new Label("Rules View (Coming soon)")));
         energyBtn.setOnAction(e -> root.setCenter(new Label("Energy Report View (Coming soon)")));
 
-        primaryStage.setScene(new Scene(root, 650, 420));
+        primaryStage.setScene(new Scene(root, 820, 480));
     }
 
     private VBox createDevicesDemoPane() {
