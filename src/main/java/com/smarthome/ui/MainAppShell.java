@@ -53,7 +53,7 @@ public class MainAppShell extends Application {
 
         BorderPane root = new BorderPane();
 
-        // Top bar
+
         Label userLabel = new Label("Logged in as: " + currentUser.getUsername() + " (" + currentUser.getRole() + ")");
         Button logoutButton = new Button("Logout");
         logoutButton.setOnAction(e -> {
@@ -65,7 +65,7 @@ public class MainAppShell extends Application {
         topBar.setAlignment(Pos.CENTER_LEFT);
         root.setTop(topBar);
 
-        // Left navigation menu
+
         Button dashboardBtn = new Button("Dashboard");
         Button devicesBtn = new Button("Devices");
         Button accessDemoBtn = new Button("Access Proxy Demo");
@@ -77,13 +77,13 @@ public class MainAppShell extends Application {
         menu.setPadding(new Insets(10));
         root.setLeft(menu);
 
-        // Center content
         Label centerLabel = new Label("Welcome to " + SessionManager.getInstance().getCurrentHousehold().getName());
         root.setCenter(centerLabel);
 
         DevicesView devicesView = new DevicesView();
+        DashboardView dashboardView = new DashboardView();
 
-        dashboardBtn.setOnAction(e -> root.setCenter(new Label("Dashboard View (Coming soon)")));
+        dashboardBtn.setOnAction(e -> root.setCenter(dashboardView.getView()));
         devicesBtn.setOnAction(e -> root.setCenter(devicesView.getView()));
         accessDemoBtn.setOnAction(e -> root.setCenter(createDevicesDemoPane()));
         roomsBtn.setOnAction(e -> root.setCenter(new Label("Rooms & Scenes View (Coming soon)")));
