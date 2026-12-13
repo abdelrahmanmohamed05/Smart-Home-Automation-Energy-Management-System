@@ -3,9 +3,8 @@
 University Design Patterns course project. Java 17 + Maven + JavaFX 21, using 12 GoF design patterns
 distributed across six functional modules.
 
-> This repository currently contains **scaffolding only**: the folder layout and empty placeholder
-> `.java` files. All `.java` files are intentionally empty (0 bytes) so each team member writes their
-> own code.
+> The repository contains the shared project scaffold, a working Member 2 device module, and the
+> Member 5 monitoring and alerting implementation. Other member modules and screens may still be placeholders.
 
 ## Technology Stack
 
@@ -109,8 +108,10 @@ System Desgin Porject/
 
 ### `alerts` (M5 - Observer & Chain of Responsibility)
 - `Observer.java`
+- `SensorFeed.java`
 - `AlertManager.java`
 - `Alert.java`
+- `AlertSeverity.java`
 - `AlertHandler.java`
 - `InfoHandler.java`
 - `WarningHandler.java`
