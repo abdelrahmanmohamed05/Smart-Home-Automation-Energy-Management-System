@@ -83,13 +83,14 @@ public class MainAppShell extends Application {
 
         DeviceCatalog catalog = new DeviceCatalog();
         DevicesView devicesView = new DevicesView(catalog);
+        RoomsAndScenesView roomsAndScenesView = new RoomsAndScenesView(catalog);
         EnergyReportView energyView = new EnergyReportView(catalog);
         DashboardView dashboardView = new DashboardView();
 
         dashboardBtn.setOnAction(e -> root.setCenter(dashboardView.getView()));
         devicesBtn.setOnAction(e -> root.setCenter(devicesView.getView()));
         accessDemoBtn.setOnAction(e -> root.setCenter(createDevicesDemoPane()));
-        roomsBtn.setOnAction(e -> root.setCenter(new Label("Rooms & Scenes View (Coming soon)")));
+        roomsBtn.setOnAction(e -> root.setCenter(roomsAndScenesView.getView()));
         rulesBtn.setOnAction(e -> root.setCenter(new Label("Rules View (Coming soon)")));
         energyBtn.setOnAction(e -> root.setCenter(energyView.getView()));
 

@@ -15,4 +15,8 @@ public class SnapshotHistory {
     public SceneSnapshot pop() {
         return snapshots.removeLast();
     }
+
+    public boolean isEmpty() {
+        return snapshots.isEmpty();
+    }
 }
