@@ -4,7 +4,6 @@ import com.smarthome.core.Device;
 import com.smarthome.core.DeviceState;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
