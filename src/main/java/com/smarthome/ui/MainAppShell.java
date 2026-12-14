@@ -1,5 +1,6 @@
 package com.smarthome.ui;
 
+import com.smarthome.devices.DeviceCatalog;
 import com.smarthome.security.AccessControlProxy;
 import com.smarthome.security.DeviceControl;
 import com.smarthome.security.Household;
@@ -80,7 +81,9 @@ public class MainAppShell extends Application {
         Label centerLabel = new Label("Welcome to " + SessionManager.getInstance().getCurrentHousehold().getName());
         root.setCenter(centerLabel);
 
-        DevicesView devicesView = new DevicesView();
+        DeviceCatalog catalog = new DeviceCatalog();
+        DevicesView devicesView = new DevicesView(catalog);
+        EnergyReportView energyView = new EnergyReportView(catalog);
         DashboardView dashboardView = new DashboardView();
 
         dashboardBtn.setOnAction(e -> root.setCenter(dashboardView.getView()));
@@ -88,7 +91,7 @@ public class MainAppShell extends Application {
         accessDemoBtn.setOnAction(e -> root.setCenter(createDevicesDemoPane()));
         roomsBtn.setOnAction(e -> root.setCenter(new Label("Rooms & Scenes View (Coming soon)")));
         rulesBtn.setOnAction(e -> root.setCenter(new Label("Rules View (Coming soon)")));
-        energyBtn.setOnAction(e -> root.setCenter(new Label("Energy Report View (Coming soon)")));
+        energyBtn.setOnAction(e -> root.setCenter(energyView.getView()));
 
         primaryStage.setScene(new Scene(root, 820, 480));
     }
